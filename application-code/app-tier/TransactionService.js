@@ -1,3 +1,4 @@
+
 const dbcreds = require('./DbConfig');
 const mysql = require('mysql');
 
@@ -8,57 +9,80 @@ const con = mysql.createConnection({
     database: dbcreds.DB_DATABASE
 });
 
-function addTransaction(amount,desc){
-    var mysql = `INSERT INTO \`transactions\` (\`amount\`, \`description\`) VALUES ('${amount}','${desc}')`;
-    con.query(mysql, function(err,result){
-        if (err) throw err;
-        console.log("Adding to the table should have worked");
-    }) 
-    return 200;
-}
+con.connect((err) => {
+    if (err) {
+        console.error('Database connection failed:', err.message);
+        return;
+    }
 
-function getAllTransactions(callback){
-    var mysql = "SELECT * FROM transactions";
-    con.query(mysql, function(err,result){
-        if (err) throw err;
-        console.log("Getting all transactions...");
-        return(callback(result));
+    console.log('Connected to the database successfully.');
+});
+
+function addTransaction(amount, desc, callback) {
+    const sql = 'INSERT INTO transactions (amount, description) VALUES (?, ?)';
+
+    con.query(sql, [amount, desc], (err, result) => {
+        if (err) {
+            return callback(err);
+        }
+
+        console.log('Transaction added successfully.');
+        callback(null, result);
     });
 }
 
-function findTransactionById(id,callback){
-    var mysql = `SELECT * FROM transactions WHERE id = ${id}`;
-    con.query(mysql, function(err,result){
-        if (err) throw err;
-        console.log(`retrieving transactions with id ${id}`);
-        return(callback(result));
-    }) 
+function getAllTransactions(callback) {
+    const sql = 'SELECT * FROM transactions';
+
+    con.query(sql, (err, result) => {
+        if (err) {
+            return callback(err);
+        }
+
+        callback(null, result);
+    });
 }
 
-function deleteAllTransactions(callback){
-    var mysql = "DELETE FROM transactions";
-    con.query(mysql, function(err,result){
-        if (err) throw err;
-        console.log("Deleting all transactions...");
-        return(callback(result));
-    }) 
+function findTransactionById(id, callback) {
+    const sql = 'SELECT * FROM transactions WHERE id = ?';
+
+    con.query(sql, [id], (err, result) => {
+        if (err) {
+            return callback(err);
+        }
+
+        callback(null, result);
+    });
 }
 
-function deleteTransactionById(id, callback){
-    var mysql = `DELETE FROM transactions WHERE id = ${id}`;
-    con.query(mysql, function(err,result){
-        if (err) throw err;
-        console.log(`Deleting transactions with id ${id}`);
-        return(callback(result));
-    }) 
+function deleteAllTransactions(callback) {
+    const sql = 'DELETE FROM transactions';
+
+    con.query(sql, (err, result) => {
+        if (err) {
+            return callback(err);
+        }
+
+        callback(null, result);
+    });
 }
 
+function deleteTransactionById(id, callback) {
+    const sql = 'DELETE FROM transactions WHERE id = ?';
 
-module.exports = {addTransaction ,getAllTransactions, deleteAllTransactions, deleteAllTransactions, findTransactionById, deleteTransactionById};
+    con.query(sql, [id], (err, result) => {
+        if (err) {
+            return callback(err);
+        }
 
+        callback(null, result);
+    });
+}
 
-
-
-
-
-
+module.exports = {
+    addTransaction,
+    getAllTransactions,
+    findTransactionById,
+    deleteAllTransactions,
+    deleteTransactionById
+};
