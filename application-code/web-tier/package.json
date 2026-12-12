@@ -38,5 +38,8 @@
       "last 1 safari version"
     ]
   },
-  "homepage": "."
+  "homepage": ".",
+  "devDependencies": {
+    "eslint-plugin-jest": "^25.7.0"
+  }
 }
