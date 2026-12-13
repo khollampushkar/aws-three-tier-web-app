@@ -8,7 +8,7 @@ The project demonstrates AWS networking, compute, database deployment, load bala
 
 **AWS Region:** Asia Pacific (Mumbai) – `ap-south-1`
 
-![AWS Three-Tier Architecture](Screenshots/Architecture/AWS-Three-Tier-Architecture.png)
+![AWS Three-Tier Architecture](Screenshots/Architecture/AWS-Three-Tier-Web-Application-Architecture.png)
 
 ### Architecture Overview
 
